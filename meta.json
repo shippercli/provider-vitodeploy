@@ -3,7 +3,7 @@
   "slug": "vitodeploy",
   "logo": "mark.svg",
   "status": "beta",
-  "statusNote": "Tested with simulated VitoDeploy 4.3.0 responses. Live verification is pending.",
+  "statusNote": "Tested against the VitoDeploy 4.3.0 API in-process with simulated SSH. Live deployment remains unverified.",
   "description": "Run the deployment script of an existing Git site on VitoDeploy and track its progress.",
   "features": [
     "Application Deployment",

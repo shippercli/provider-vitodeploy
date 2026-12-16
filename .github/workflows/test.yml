@@ -25,3 +25,19 @@ jobs:
           composer config repositories.local path "$GITHUB_WORKSPACE"
           composer require --no-interaction 'shippercli/cli:^1.0.10' 'shippercli/provider-vitodeploy:@dev'
           VITO_API_KEY=fixture vendor/bin/shipper validate --config="$GITHUB_WORKSPACE/shipper.yml.example"
+
+  integration:
+    name: VitoDeploy 4.3.0 API
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ftp, intl, zip, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: bash integration/run.sh

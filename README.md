@@ -2,7 +2,7 @@
 
 Deploy a Git-backed site that already exists in VitoDeploy. The provider checks the target before running the site's deployment script. It does not upload local changes.
 
-**Beta.** Tested with simulated responses based on the VitoDeploy 4.3.0 API. Live verification is pending.
+**Beta.** Integration tests run against VitoDeploy 4.3.0’s API in-process with SQLite. They cover planning, deployment, polling and status, plus read-only access, project scope, empty scripts and branch mismatches. SSH is simulated. Network transport and deployment to a live server remain unverified.
 
 ## Install the beta
 
@@ -55,4 +55,8 @@ This plugin does not provision infrastructure, manage databases or environment v
 
 ## Test the provider
 
-Run `composer install` and `composer test` from this checkout. The suite uses a mock HTTP handler. For live verification use a disposable staging site, run the four commands above with its profile, then run `status` again. Match the ID and branch in VitoDeploy and check the application response. If another deployment started, use the deployment history to identify your run.
+Run `composer install` and `composer test` from this checkout. The unit suite uses a mock HTTP handler.
+
+Run `bash integration/run.sh` with PHP 8.5, Composer, Git and the PHP extensions FTP, Intl, ZIP and PDO SQLite. The runner downloads a pinned VitoDeploy checkout and its locked dependencies, runs the upstream deployment tests and Shipper integration tests, then removes the checkout. The tests use temporary local fixtures and require no account credentials.
+
+For live verification use a disposable staging site, run the four commands above with its profile, then run `status` again. Match the ID and branch in VitoDeploy and check the application response. If another deployment started, use the deployment history to identify your run.
