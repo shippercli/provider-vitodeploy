@@ -1,0 +1,15 @@
+{
+    "name": "shippercli/provider-vitodeploy",
+    "type": "shipper-plugin",
+    "description": "Deploy existing VitoDeploy sites with Shipper",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "guzzlehttp/guzzle": "^7.9",
+        "shippercli/contracts": "^1.2"
+    },
+    "require-dev": {"phpunit/phpunit": "^12.5"},
+    "autoload": {"psr-4": {"ShipperCli\\VitoDeploy\\": "src/"}},
+    "extra": {"shipper-plugin": "ShipperCli\\VitoDeploy\\Plugin"},
+    "scripts": {"test": "phpunit tests"}
+}

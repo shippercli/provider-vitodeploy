@@ -1,0 +1,14 @@
+providers:
+  vitodeploy:
+    url: https://vito.example.com
+    api_key: "${VITO_API_KEY}"
+projects:
+  api:
+    provider: vitodeploy
+    profiles:
+      production:
+        project_id: 1
+        server_id: 2
+        site_id: 3
+        domain: api.example.com
+        branch: main
