@@ -55,4 +55,4 @@ This plugin does not provision infrastructure, manage databases or environment v
 
 ## Test the provider
 
-Run `composer install` and `composer test` from this checkout. The suite uses a mock HTTP handler. For live verification use a disposable staging site, run the four commands above with its profile, and compare the resulting deployment ID, branch and application response with VitoDeploy before using production.
+Run `composer install` and `composer test` from this checkout. The suite uses a mock HTTP handler. For live verification use a disposable staging site, run the four commands above with its profile, then run `status` again. Match the ID and branch in VitoDeploy and check the application response. If another deployment started, use the deployment history to identify your run.
