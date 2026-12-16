@@ -1,0 +1,20 @@
+{
+  "name": "VitoDeploy",
+  "slug": "vitodeploy",
+  "logo": "mark.svg",
+  "status": "beta",
+  "statusNote": "Tested with simulated VitoDeploy 4.3.0 responses. Live verification is pending.",
+  "description": "Run the deployment script of an existing Git site on VitoDeploy and track its progress.",
+  "features": [
+    "Application Deployment",
+    "Git Deployment",
+    "Deployment Status"
+  ],
+  "config": {
+    "vitodeploy": {
+      "url": "https://vito.example.com",
+      "api_key": "${VITO_API_KEY}"
+    }
+  },
+  "install": "composer config repositories.vitodeploy git https://github.com/shippercli/provider-vitodeploy.git\ncomposer require 'shippercli/cli:^1.0.10' 'shippercli/provider-vitodeploy:0.1.0-beta.1'"
+}

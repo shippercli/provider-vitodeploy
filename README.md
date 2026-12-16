@@ -4,13 +4,13 @@ Deploy a Git-backed site that already exists in VitoDeploy. The provider checks 
 
 **Beta.** Tested with simulated responses based on the VitoDeploy 4.3.0 API. Live verification is pending.
 
-## Install from a local checkout
+## Install the beta
 
-Use PHP 8.3 or later and Composer. In the directory containing your application's composer.json, point Composer to the provider checkout.
+Use PHP 8.3 or later and Composer. Run these commands in your application directory to install the [provider](https://github.com/shippercli/provider-vitodeploy) from Git.
 
 ```bash
-composer config repositories.vitodeploy path /absolute/path/to/provider-vitodeploy
-composer require 'shippercli/cli:^1.0.10' 'shippercli/provider-vitodeploy:@dev'
+composer config repositories.vitodeploy git https://github.com/shippercli/provider-vitodeploy.git
+composer require 'shippercli/cli:^1.0.10' 'shippercli/provider-vitodeploy:0.1.0-beta.1'
 ```
 
 Install both packages in the same Composer project so Shipper can discover the plugin.
